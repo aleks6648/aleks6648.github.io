@@ -27,6 +27,7 @@ img { max-width: 100%; }
 
 
 
+
 /* CASES-CSS-START */
 /* ================= Case studies v3 ================= */
 .cs-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 28px; }
@@ -166,6 +167,12 @@ img { max-width: 100%; }
 .f2-quote { grid-column: span 12 !important; }
 
 .pj .cs-ch-b .ins li, .pj .ins li { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* next project arrow: visible size, stays inside on hover */
+.aa-next.pj-next { align-items: center; }
+.aa-next.pj-next i { transform: none !important; padding-right: 8px; line-height: 0; }
+.aa-next.pj-next i .ca { font-size: clamp(32px, 4vw, 56px) !important; width: 1em; height: 1em; }
+.aa-next.pj-next:hover i .ca svg, .aa-next.pj-next:focus-visible i .ca svg { transform: rotate(45deg) translate(4px, -4px); }
 
 /* CASES-CSS-END */
 </style>
@@ -2648,6 +2655,7 @@ return {
   go()
 })()
 </script>
+
 
 
 
