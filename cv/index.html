@@ -44,6 +44,8 @@ img { max-width: 100%; }
 
 
 
+
+
 /* CASES-CSS-START */
 /* ================= Case studies v3 ================= */
 .cs-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 28px; }
@@ -363,6 +365,17 @@ img { max-width: 100%; }
 .cs-toc button:focus-visible { outline: 2px solid var(--pc); outline-offset: 2px; }
 @media (max-width: 860px) { .cs-toc { top: calc(env(safe-area-inset-top, 0px) + 72px); } .cs-toc button { padding: 9px 14px; } }
 .cs-toc button.on { color: #fff !important; } @media (max-width: 860px) { .cs-toc { top: calc(env(safe-area-inset-top, 0px) + 86px); } }
+
+/* contact: smooth copy feedback */
+.ct-mail .tag { display: inline-grid; place-items: center; overflow: hidden; transition: background .45s cubic-bezier(.2,.8,.2,1), border-color .45s, color .45s; }
+.ct-mail .tag > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+.ct-mail .tg-b { transform: translateY(120%); opacity: 0; }
+.ct-mail .tg-b svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .45s .15s ease-out; }
+.ct-mail.ok .tag { background: var(--lav); border-color: var(--lav); color: var(--ink); }
+.ct-mail.ok .tg-a { transform: translateY(-120%); opacity: 0; }
+.ct-mail.ok .tg-b { transform: none; opacity: 1; }
+.ct-mail.ok .tg-b svg { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .ct-mail .tag, .ct-mail .tag > span, .ct-mail .tg-b svg { transition: none; } }
 
 /* CASES-CSS-END */
 </style>
@@ -2345,7 +2358,7 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
       <p class="role-x"><span class="o">UI/UX</span><span class="s">Designer</span></p>
       <div class="ct-mid">
         <h1>Let’s <em>talk</em></h1>
-        <button class="ct-mail" type="button" id="ct-mail" data-text="meliksetyanaleksandr@gmail.com"><span class="u">meliksetyanaleksandr@gmail.com</span><span class="tag" id="ct-tag">Copy</span></button>
+        <button class="ct-mail" type="button" id="ct-mail" data-text="meliksetyanaleksandr@gmail.com"><span class="u">meliksetyanaleksandr@gmail.com</span><span class="tag" id="ct-tag" aria-live="polite"><span class="tg-a">Copy</span><span class="tg-b"><span class="tg-t">Copied</span></span></span></button>
       </div>
       <div class="ct-bottom">
         <div class="ct-card"><span>Phone</span><b id="ct-tel">+374 91 532 933</b></div>
@@ -2432,8 +2445,10 @@ document.querySelectorAll('.bento').forEach(b => b.addEventListener('pointermove
 ;(function () {
   const btn = document.getElementById('ct-mail'), tag = document.getElementById('ct-tag')
   btn.addEventListener('click', () => {
-    const done = () => { tag.textContent = 'Copied ✓'; setTimeout(() => tag.textContent = 'Copy', 1600) }
-    const fb = () => { const r = document.createRange(); r.selectNodeContents(btn.querySelector('.u')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); tag.textContent = 'Press Ctrl+C' }
+    const t = tag.querySelector('.tg-t')
+    const show = (txt, ms) => { t.textContent = txt; clearTimeout(btn._t); btn.classList.remove('ok'); void tag.offsetWidth; btn.classList.add('ok'); btn._t = setTimeout(() => btn.classList.remove('ok'), ms) }
+    const done = () => show('Copied', 2000)
+    const fb = () => { const r = document.createRange(); r.selectNodeContents(btn.querySelector('.u')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); show('Press Ctrl+C', 2600) }
     try { navigator.clipboard.writeText(btn.dataset.text).then(done, fb) } catch (_) { fb() }
   })
 })()
@@ -2870,6 +2885,8 @@ return {
   go()
 })()
 </script>
+
+
 
 
 
