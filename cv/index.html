@@ -35,6 +35,10 @@ img { max-width: 100%; }
 
 
 
+
+
+
+
 /* CASES-CSS-START */
 /* ================= Case studies v3 ================= */
 .cs-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 28px; }
@@ -284,6 +288,45 @@ img { max-width: 100%; }
   .cjm-g { grid-template-columns: 56px minmax(0, 1fr); min-width: 640px; }
   .cjm-lanes { font-size: 11.5px; }
 }
+
+/* case hero v2: balanced */
+.pj-hero.ph2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; align-items: end; padding-block: 48px 40px; }
+.ph2 .pj-ttl { padding-bottom: 6px; }
+.ph2 .pj-intro p { font-size: 20px; line-height: 1.55; max-width: 46ch; color: var(--fg-2); }
+.ph-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 16px 32px; align-items: end; margin-top: 48px; padding-block: 22px; border-block: 1px solid var(--line); }
+.ph-facts > div > span { display: block; font-size: 14px; color: #a9a2bb; margin-bottom: 8px; }
+.ph-facts > div > b { font: 600 17px/1.3 var(--body); color: #fff; }
+.ph-link { justify-self: end; }
+.ph-link:empty { display: none; }
+.ph2 .sm { grid-column: 1 / -1; margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; padding: 26px 28px; }
+.ph2 .sm-h { grid-column: 1 / -1; }
+.ph2 .sm-r { display: grid; grid-template-rows: minmax(2.6em, auto) auto auto; align-content: start; gap: 10px; }
+.ph2 .sm-t { display: grid; gap: 4px; }
+.ph2 .sm-t span { justify-self: start; }
+@media (max-width: 1000px) {
+  .ph-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ph-link { grid-column: 1 / -1; justify-self: start; }
+  .ph2 .sm { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) { .pj-hero.ph2 { grid-template-columns: minmax(0, 1fr); gap: 24px; } .ph-facts { margin-top: 12px; } .ph2 .pj-intro p { font-size: 18px; } }
+
+/* nav: highlighted contact */
+.nav a[data-r="contact"] { background: var(--lav) !important; color: var(--ink) !important; font-weight: 600; padding: 10px 18px !important; margin-left: 8px; border-radius: 999px !important; transition: background .2s, transform .2s, box-shadow .2s; }
+.nav a[data-r="contact"]::after { content: none !important; }
+.nav a[data-r="contact"]:hover { background: var(--lav-2) !important; transform: translateY(-1px); }
+.nav a[data-r="contact"][aria-current="page"] { background: var(--lav) !important; box-shadow: 0 0 0 1px var(--ink), 0 0 0 2.5px var(--lav); }
+.mo-list a[href="#contact"] { color: var(--lav); }
+
+/* home contact tile: email + all contacts */
+.ctt-a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(7,6,10,.16); }
+.ctt-a a { color: var(--ink); text-decoration: none; font: 500 14px/1.3 var(--body); }
+.ctt-mail { overflow-wrap: anywhere; text-decoration: underline !important; text-decoration-color: rgba(7,6,10,.3) !important; text-underline-offset: 3px; }
+.ctt-mail:hover { text-decoration-color: var(--ink) !important; }
+.ctt-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600 !important; white-space: nowrap; }
+.ctt-more .ca { width: 14px; height: 14px; color: var(--ink) !important; transition: transform .2s; }
+.ctt-more:hover .ca { transform: translate(2px, -2px); }
+.ctt-a a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.ph-facts { align-items: start; } .ph-link { align-self: center; } @media (max-width: 860px) { .ph2 .sm { margin-top: 4px; } }
 
 /* CASES-CSS-END */
 </style>
@@ -1981,10 +2024,11 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
       <div class="lab">Toolkit <span class="ca arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></div>
       <div class="chips push"><span class="chip on">Figma</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">Miro</span><span class="chip">Jira</span><span class="chip">Notion</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Google AI Studio</span><span class="chip">Midjourney</span></div>
     </a>
-    <a class="t c-3 lavtile ctt" href="#contact">
-      <div class="lab">Contact <span class="ca arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></div>
+    <div class="t c-3 lavtile ctt">
+      <div class="lab">Contact</div>
       <p class="h-3 push">Have a product to design? Write me</p>
-    </a>
+      <div class="ctt-a"><a class="ctt-mail" href="mailto:meliksetyanaleksandr@gmail.com">meliksetyanaleksandr@gmail.com</a><a class="ctt-more" href="#contact">All contacts <span class="ca arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div>
+    </div>
   </div>
 </section>
 
@@ -2124,9 +2168,11 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
   <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wide">
     <a class="pj-back" href="#work"><span class="ca back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span>All work</a>
-    <div class="pj-hero">
+    <div class="pj-hero ph2">
       <div class="pj-ttl"><span class="eyebrow">Mobile app · Case study · 2024 - 2025</span><h1>HayWay</h1></div>
-      <div class="pj-intro"><p>HayWay is a taxi app for Armenia, designed around the three moments where rides usually go wrong: the pick-up point, the payment and the trip with friends. Six months, end to end, from the first survey to a tested high-fidelity app.</p><div class="pj-facts"><div><span>Role</span><b>UX research · UX/UI design</b></div><div><span>Platform</span><b>iOS</b></div><div><span>Duration</span><b>6 months</b></div><div><span>Year</span><b>2024 - 2025</b></div></div><div class="sm"><div class="sm-h"><b>Results</b><span>From two rounds of usability testing</span></div><div class="sm-r"><div class="sm-t"><b>Final test, all 5 tasks</b><span>11 of 11 participants</span></div><div class="sm-bar" role="img" aria-label="11 completed, 0 failed"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% completed</span></div></div><div class="sm-r"><div class="sm-t"><b>Round 1, choosing the side of the street</b><span>fixed in round 2</span></div><div class="sm-bar" role="img" aria-label="4 no problems, 6 struggled"><i style="width:40%"></i></div><div class="sm-l"><span class="ok">40% no problems</span><span class="bad">60% struggled</span></div></div><div class="sm-r"><div class="sm-t"><b>Round 1, finding saved addresses</b><span>moved and relabelled</span></div><div class="sm-bar" role="img" aria-label="3 found it, 7 struggled"><i style="width:30%"></i></div><div class="sm-l"><span class="ok">30% found it</span><span class="bad">70% struggled</span></div></div></div><a class="link-arrow" href="https://www.behance.net/gallery/228526629/HayWay-Mobile-App-Case-Study" target="_blank" rel="noopener">Full case on Behance <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div>
+      <div class="pj-intro"><p>HayWay is a taxi app for Armenia, designed around the three moments where rides usually go wrong: the pick-up point, the payment and the trip with friends. Six months, end to end, from the first survey to a tested high-fidelity app.</p></div>
+      <div class="ph-facts"><div><span>Role</span><b>UX research · UX/UI design</b></div><div><span>Platform</span><b>iOS</b></div><div><span>Duration</span><b>6 months</b></div><div><span>Year</span><b>2024 - 2025</b></div><div class="ph-link"><a class="link-arrow" href="https://www.behance.net/gallery/228526629/HayWay-Mobile-App-Case-Study" target="_blank" rel="noopener">Full case on Behance <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div></div>
+      <div class="sm"><div class="sm-h"><b>Results</b><span>From two rounds of usability testing</span></div><div class="sm-r"><div class="sm-t"><b>Final test, all 5 tasks</b><span>11 of 11 participants</span></div><div class="sm-bar" role="img" aria-label="11 completed, 0 failed"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% completed</span></div></div><div class="sm-r"><div class="sm-t"><b>Round 1, choosing the side of the street</b><span>fixed in round 2</span></div><div class="sm-bar" role="img" aria-label="4 no problems, 6 struggled"><i style="width:40%"></i></div><div class="sm-l"><span class="ok">40% no problems</span><span class="bad">60% struggled</span></div></div><div class="sm-r"><div class="sm-t"><b>Round 1, finding saved addresses</b><span>moved and relabelled</span></div><div class="sm-bar" role="img" aria-label="3 found it, 7 struggled"><i style="width:30%"></i></div><div class="sm-l"><span class="ok">30% found it</span><span class="bad">70% struggled</span></div></div></div>
     </div>
     <figure class="pj-img"><div class="shot" data-shot="haywayhd"></div></figure>
     <div class="cs-glance"><div class="cs-gl"><span>The challenge</span><p>Riders lose time and trust at the start and end of every trip: the car stops on the wrong side of the street, payment is confusing, and a ride with friends means counting cash in the back seat.</p></div><div class="cs-gl"><span>What I did</span><p>A 30-person survey, 10 interviews and a competitor review. Persona, empathy map, two journey maps, card sorting and feature priorities. Then structure, three user flows, a high-fidelity prototype and a design system.</p></div><div class="cs-gl"><span>The outcome</span><p>Two rounds of usability testing with 21 people. In the final round all 11 participants completed every one of the 5 core tasks, after the problems from round 1 were fixed.</p></div></div>
@@ -2149,9 +2195,11 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
   <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wide">
     <a class="pj-back" href="#work"><span class="ca back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span>All work</a>
-    <div class="pj-hero">
+    <div class="pj-hero ph2">
       <div class="pj-ttl"><span class="eyebrow">E-commerce website · Case study · 2024</span><h1>Skatey</h1></div>
-      <div class="pj-intro"><p>Skatey is an online store for ice skates and gear, for beginners and experienced skaters alike. People told me two things ruin buying skates online: filters that do not help and reviews they cannot find. Six months, from a survey to a tested desktop and mobile store.</p><div class="pj-facts"><div><span>Role</span><b>UX research · UI/UX design</b></div><div><span>Platform</span><b>Desktop · Mobile web</b></div><div><span>Duration</span><b>6 months</b></div><div><span>Year</span><b>2024</b></div></div><div class="sm"><div class="sm-h"><b>Results</b><span>From user testing with 3 participants</span></div><div class="sm-r"><div class="sm-t"><b>Called the website user friendly</b><span>3 of 3</span></div><div class="sm-bar" role="img" aria-label="3 yes, 0 no"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% yes</span></div></div><div class="sm-r"><div class="sm-t"><b>Said it is easy to navigate</b><span>100%</span></div><div class="sm-bar" role="img" aria-label="3 yes, 0 no"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% yes</span></div></div><div class="sm-r"><div class="sm-t"><b>Said the interface is very clear</b><span>77%</span></div><div class="sm-bar" role="img" aria-label="77 yes, 23 not fully"><i style="width:77%"></i></div><div class="sm-l"><span class="ok">77% yes</span><span class="bad">23% not fully</span></div></div></div><a class="link-arrow" href="https://www.behance.net/gallery/203145401/Skatey-Web-Case-Study" target="_blank" rel="noopener">Full case on Behance <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div>
+      <div class="pj-intro"><p>Skatey is an online store for ice skates and gear, for beginners and experienced skaters alike. People told me two things ruin buying skates online: filters that do not help and reviews they cannot find. Six months, from a survey to a tested desktop and mobile store.</p></div>
+      <div class="ph-facts"><div><span>Role</span><b>UX research · UI/UX design</b></div><div><span>Platform</span><b>Desktop · Mobile web</b></div><div><span>Duration</span><b>6 months</b></div><div><span>Year</span><b>2024</b></div><div class="ph-link"><a class="link-arrow" href="https://www.behance.net/gallery/203145401/Skatey-Web-Case-Study" target="_blank" rel="noopener">Full case on Behance <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div></div>
+      <div class="sm"><div class="sm-h"><b>Results</b><span>From user testing with 3 participants</span></div><div class="sm-r"><div class="sm-t"><b>Called the website user friendly</b><span>3 of 3</span></div><div class="sm-bar" role="img" aria-label="3 yes, 0 no"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% yes</span></div></div><div class="sm-r"><div class="sm-t"><b>Said it is easy to navigate</b><span>100%</span></div><div class="sm-bar" role="img" aria-label="3 yes, 0 no"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% yes</span></div></div><div class="sm-r"><div class="sm-t"><b>Said the interface is very clear</b><span>77%</span></div><div class="sm-bar" role="img" aria-label="77 yes, 23 not fully"><i style="width:77%"></i></div><div class="sm-l"><span class="ok">77% yes</span><span class="bad">23% not fully</span></div></div></div>
     </div>
     <figure class="pj-img"><div class="shot" data-shot="skateyhd"></div></figure>
     <div class="cs-glance"><div class="cs-gl"><span>The challenge</span><p>Buying skates online takes too long. Filters are missing or confusing, reviews are hard to find, and important buttons get lost in ads and clutter.</p></div><div class="cs-gl"><span>What I did</span><p>A 9-person survey, 9 interviews and a review of 4 stores. Persona, journey map, affinity map and priorities. Then the store structure, 3 user flows, wireframes, a design system and desktop and mobile UI.</p></div><div class="cs-gl"><span>The outcome</span><p>All 3 test participants called the store user friendly and found the filters clear. Finding skates by brand took 4 minutes on average, and by skate type 3 minutes.</p></div></div>
@@ -2173,9 +2221,11 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
   <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wide">
     <a class="pj-back" href="#work"><span class="ca back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span>All work</a>
-    <div class="pj-hero">
+    <div class="pj-hero ph2">
       <div class="pj-ttl"><span class="eyebrow">News app and website · Redesign concept · 2024</span><h1>Meduza</h1></div>
-      <div class="pj-intro"><p>A self-initiated redesign concept for Meduza, an independent media outlet that publishes news, podcasts, audiobooks, stories and books. The goal was one calm place where the day’s news is quick to scan and the long formats are easy to find, on the phone and on the web.</p><div class="pj-facts"><div><span>Role</span><b>UX/UI design</b></div><div><span>Platform</span><b>Mobile app · Website</b></div><div><span>Type</span><b>Self-initiated concept</b></div><div><span>Year</span><b>January 2024</b></div></div><a class="link-arrow" href="https://www.behance.net/gallery/189455575/Meduza-News-App-(Redesign)" target="_blank" rel="noopener">Project on Behance <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div>
+      <div class="pj-intro"><p>A self-initiated redesign concept for Meduza, an independent media outlet that publishes news, podcasts, audiobooks, stories and books. The goal was one calm place where the day’s news is quick to scan and the long formats are easy to find, on the phone and on the web.</p></div>
+      <div class="ph-facts"><div><span>Role</span><b>UX/UI design</b></div><div><span>Platform</span><b>Mobile app · Website</b></div><div><span>Type</span><b>Self-initiated concept</b></div><div><span>Year</span><b>January 2024</b></div><div class="ph-link"><a class="link-arrow" href="https://www.behance.net/gallery/189455575/Meduza-News-App-(Redesign)" target="_blank" rel="noopener">Project on Behance <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div></div>
+      
     </div>
     <figure class="pj-img"><div class="shot" data-shot="meduzahd"></div></figure>
     <div class="cs-glance"><div class="cs-gl"><span>The challenge</span><p>Many formats compete for the same screen. News, podcasts, audiobooks, stories and books live in different places, and a dense feed makes it hard to see what matters today.</p></div><div class="cs-gl"><span>What I did</span><p>Reviewed the current app and site, built a new structure with a section for each format, designed a home made of two clear blocks, and drew the mobile app and website on one set of components.</p></div><div class="cs-gl"><span>The outcome</span><p>A complete concept for the app and the website that share one structure and one visual language. It is a concept and has not been tested with readers yet.</p></div></div>
@@ -2195,9 +2245,11 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
   <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wide">
     <a class="pj-back" href="#work"><span class="ca back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span>All work</a>
-    <div class="pj-hero">
+    <div class="pj-hero ph2">
       <div class="pj-ttl"><span class="eyebrow">Design system · Public sector · 2026 - now</span><h1>Henaket</h1></div>
-      <div class="pj-intro"><p>Henaket is the design system behind Armenia’s government digital services. At the Informational Systems Agency of Armenia I help build and maintain it, and I check live government websites against it.</p><div class="pj-facts"><div><span>Role</span><b>UI/UX Designer</b></div><div><span>Team</span><b>UI/UX Department, ISAA</b></div><div><span>Focus</span><b>Design system · Audits</b></div><div><span>Since</span><b>March 2026</b></div></div><a class="link-arrow" href="https://www.figma.com/community/file/1257654638425705295" target="_blank" rel="noopener">Henaket design system in Figma <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div>
+      <div class="pj-intro"><p>Henaket is the design system behind Armenia’s government digital services. At the Informational Systems Agency of Armenia I help build and maintain it, and I check live government websites against it.</p></div>
+      <div class="ph-facts"><div><span>Role</span><b>UI/UX Designer</b></div><div><span>Team</span><b>UI/UX Department, ISAA</b></div><div><span>Focus</span><b>Design system · Audits</b></div><div><span>Since</span><b>March 2026</b></div><div class="ph-link"><a class="link-arrow" href="https://www.figma.com/community/file/1257654638425705295" target="_blank" rel="noopener">Henaket design system in Figma <span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span></a></div></div>
+      
     </div>
     <figure class="pj-img"><div class="shot" data-shot="isaahd"></div></figure>
     <div class="cs-glance"><div class="cs-gl"><span>The challenge</span><p>Many teams build many public services. Without one shared system they drift apart in look and behaviour, and every citizen pays for it in time and confusion.</p></div><div class="cs-gl"><span>What I do</span><p>Contribute to Henaket’s Figma components and templates, fix existing components, work on major releases, and audit live websites against the system.</p></div><div class="cs-gl"><span>The outcome</span><p>Contributions to almost every part of the component library, two major Henaket releases, and more than 30 manual audits, almost all of government websites.</p></div></div>
@@ -2216,9 +2268,11 @@ html[data-ver="a"][data-nav="4"] .nav::before { content: ""; position: absolute;
   <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wide">
     <a class="pj-back" href="#work"><span class="ca back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h10v10"/><path class="sh" d="M17.5 6.5L6 18"/></svg></span>All work</a>
-    <div class="pj-hero">
+    <div class="pj-hero ph2">
       <div class="pj-ttl"><span class="eyebrow">Agency website and admin panel · 2025 - now</span><h1>Bizzy</h1></div>
-      <div class="pj-intro"><p>Bizzy is a digital marketing agency that builds identities and marketing strategies for brands. When I joined, the agency had only a domain name. I designed its full website and the complete admin panel behind it, both on one shared component system.</p><div class="pj-facts"><div><span>Role</span><b>UI/UX Designer</b></div><div><span>Platform</span><b>Website · Admin panel</b></div><div><span>Starting point</span><b>Only a domain name</b></div><div><span>Since</span><b>July 2025</b></div></div><div class="sm"><div class="sm-h"><b>Results</b><span>Feedback after launch</span></div><div class="sm-r"><div class="sm-t"><b>Comments from the team and visitors</b><span>only positive</span></div><div class="sm-bar" role="img" aria-label="1 positive, 0 negative"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% positive</span></div></div></div></div>
+      <div class="pj-intro"><p>Bizzy is a digital marketing agency that builds identities and marketing strategies for brands. When I joined, the agency had only a domain name. I designed its full website and the complete admin panel behind it, both on one shared component system.</p></div>
+      <div class="ph-facts"><div><span>Role</span><b>UI/UX Designer</b></div><div><span>Platform</span><b>Website · Admin panel</b></div><div><span>Starting point</span><b>Only a domain name</b></div><div><span>Since</span><b>July 2025</b></div><div class="ph-link"></div></div>
+      <div class="sm"><div class="sm-h"><b>Results</b><span>Feedback after launch</span></div><div class="sm-r"><div class="sm-t"><b>Comments from the team and visitors</b><span>only positive</span></div><div class="sm-bar" role="img" aria-label="1 positive, 0 negative"><i style="width:100%"></i></div><div class="sm-l"><span class="ok">100% positive</span></div></div></div>
     </div>
     <figure class="pj-img"><div class="shot" data-shot="bizzyhd"></div></figure>
     <div class="cs-glance"><div class="cs-gl"><span>The challenge</span><p>Start from nothing but a domain: give the agency a website that shows its work and sells its services, and a back office to run it.</p></div><div class="cs-gl"><span>What I did</span><p>Defined the site structure, applied the brand to every page, designed the complete admin panel with data-dense views, and built one component system for both.</p></div><div class="cs-gl"><span>The outcome</span><p>The website and admin panel launched on one system. Everyone was happy with how clear the UI is, and all the comments we received were positive.</p></div></div>
@@ -2766,6 +2820,10 @@ return {
   go()
 })()
 </script>
+
+
+
+
 
 
 
